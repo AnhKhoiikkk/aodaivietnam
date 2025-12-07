@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Áo Dài Việt Nam</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f8f8f8;
+}
+.navbar{
+    background:#b3003c;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+}
+.menu{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+.menu a:hover{ text-decoration:underline; }
+.user{
+    color:yellow;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    background:url("https://i.pinimg.com/736x/4a/66/04/4a6604f9823c0b78ed160c9ec5fd0f1e.jpg") center/cover no-repeat;
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.hero-text{
+    background:rgba(0,0,0,0.6);
+    color:white;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* SECTION */
+section{
+    padding:60px 10%;
+    background:white;
+    margin-bottom:20px;
+}
+.gallery .item{
+    display:flex;
+    gap:30px;
+    margin-bottom:40px;
+    align-items:center;
+}
+.gallery img{
+    width:300px;
+    border-radius:10px;
+}
+
+/* LOGIN MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+.modal-content{
+    background:white;
+    width:350px;
+    margin:150px auto;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+}
+.modal-content input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+}
+.modal-content button{
+    padding:10px 20px;
+    background:#b3003c;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2>Áo Dài Việt Nam</h2>
+    <ul class="menu">
+        <li><a href="#home">Trang chủ</a></li>
+        <li><a href="#gioithieu">Giới thiệu</a></li>
+        <li><a href="#bosuutap">Bộ sưu tập</a></li>
+        <li><a href="#ynghia">Ý nghĩa</a></li>
+        <li><a onclick="openRegister()">Đăng ký</a></li>
+        <li><a onclick="openLogin()">Đăng nhập</a></li>
+        <li class="user" id="user"></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h1>Áo Dài Việt Nam</h1>
+        <p>Vẻ đẹp truyền thống – Tinh hoa văn hóa dân tộc</p>
+    </div>
+</section>
+
+<!-- GIỚI THIỆU -->
+<section id="gioithieu">
+    <h2>Giới thiệu Áo Dài</h2>
+    <p>
+        Áo dài là trang phục truyền thống tiêu biểu của người Việt Nam, gắn liền với hình ảnh
+        người phụ nữ dịu dàng, thanh lịch và kín đáo. Trải qua nhiều giai đoạn lịch sử,
+        áo dài không ngừng được cải tiến nhưng vẫn giữ được hồn cốt văn hóa dân tộc.
+    </p>
+    <p>
+        Ngày nay, áo dài không chỉ xuất hiện trong các dịp lễ truyền thống mà còn có mặt
+        trong trường học, lễ cưới, hội nghị quốc tế, góp phần quảng bá hình ảnh Việt Nam
+        ra thế giới.
+    </p>
+</section>
+
+<!-- BỘ SƯU TẬP -->
+<section id="bosuutap" class="gallery">
+    <div class="item">
+        <img src="https://cdn.giaoducthoidai.vn/images/2f66ecb0e9b2899005c3cf04a3efc6c70a108f960402bfa7ed9295093a4c1b8fe5553695fcb543e806cb7c7c2536535f/ao-dai-1.jpg">
+        <div>
+            <h3>Áo dài truyền thống</h3>
+            <p>
+                Áo dài truyền thống mang vẻ đẹp thuần khiết, nền nã, thể hiện trọn vẹn
+                vẻ đẹp đoan trang của người phụ nữ Việt Nam.
+            </p>
+        </div>
+    </div>
+
+    <div class="item">
+        <img src="https://thaituan.com/wp-content/uploads/2020/08/may-ao-dai-hoc-sinh-683x1024.jpg">
+        <div>
+            <h3>Áo dài học sinh</h3>
+            <p>
+                Tà áo dài trắng gắn liền với tuổi học trò, tượng trưng cho sự trong sáng,
+                tinh khôi của thời thanh xuân.
+            </p>
+        </div>
+    </div>
+
+    <div class="item">
+        <img src="https://i.pinimg.com/564x/c5/77/e0/c577e0aa4c2f18361d43c04af876b9d8.jpg">
+        <div>
+            <h3>Áo dài cách tân</h3>
+            <p>
+                Áo dài cách tân kết hợp giữa truyền thống và hiện đại,
+                giúp áo dài ngày càng gần gũi với giới trẻ.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Ý NGHĨA -->
+<section id="ynghia">
+    <h2>Ý nghĩa Áo Dài Việt Nam</h2>
+    <p>
+        Áo dài không chỉ là trang phục, mà còn là biểu tượng văn hóa, là niềm tự hào dân tộc,
+        thể hiện tâm hồn, bản sắc và truyền thống ngàn đời của người Việt.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Khang - Triết - G.Huy - 12A4 - THPT Hoàng Diệu</p>
+</footer>
+
+<!-- MODAL ĐĂNG KÝ -->
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <h3>Đăng ký</h3>
+        <input type="text" id="regUser" placeholder="Tài khoản">
+        <input type="password" id="regPass" placeholder="Mật khẩu">
+        <button onclick="register()">Đăng ký</button>
+        <p id="regMsg"></p>
+        <br>
+        <button onclick="closeRegister()">Đóng</button>
+    </div>
+</div>
+
+<!-- MODAL ĐĂNG NHẬP -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h3>Đăng nhập</h3>
+        <input type="text" id="logUser" placeholder="Tài khoản">
+        <input type="password" id="logPass" placeholder="Mật khẩu">
+        <button onclick="login()">Đăng nhập</button>
+        <p id="logMsg"></p>
+        <br>
+        <button onclick="closeLogin()">Đóng</button>
+    </div>
+</div>
+
+<script>
+function openRegister(){ document.getElementById("registerModal").style.display="block"; }
+function closeRegister(){ document.getElementById("registerModal").style.display="none"; }
+
+function openLogin(){ document.getElementById("loginModal").style.display="block"; }
+function closeLogin(){ document.getElementById("loginModal").style.display="none"; }
+
+function register(){
+    let u=document.getElementById("regUser").value;
+    let p=document.getElementById("regPass").value;
+    localStorage.setItem(u,p);
+    document.getElementById("regMsg").innerText="Đăng ký thành công!";
+}
+
+function login(){
+    let u=document.getElementById("logUser").value;
+    let p=document.getElementById("logPass").value;
+    let check=localStorage.getItem(u);
+
+    if(p===check){
+        document.getElementById("logMsg").innerText="Đăng nhập thành công!";
+        document.getElementById("user").innerText="Xin chào, "+u;
+        closeLogin();
+    }else{
+        document.getElementById("logMsg").innerText="Sai tài khoản hoặc mật khẩu!";
+    }
+}
+</script>
+
+</body>
+</html>
